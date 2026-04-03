@@ -1,0 +1,290 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>OLX</title>
+
+        <!-- Bootstrap -->
+        <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css">
+
+        <!-- FontAwesome -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+        <style>
+
+/* Header */
+
+.olx-header{
+background:white;
+position:sticky;
+top:0;
+z-index:999;
+}
+
+.location-box{
+border:1px solid #ddd;
+padding:8px;
+border-radius:5px;
+font-size:14px;
+background:#f7f8f9;
+}
+
+/* Search */
+
+.search-box input{
+border-radius:5px 0 0 5px;
+}
+
+.search-btn{
+border-radius:0 5px 5px 0;
+}
+
+/* Categories */
+
+.category-btn a{
+text-decoration:none;
+color:black;
+}
+
+.category-btn:hover{
+background:#f2f4f5;
+}
+
+/* Footer */
+
+.footer{
+background:#f7f8f9;
+padding:40px 20px;
+margin-top:50px;
+}
+
+.footer-container{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+}
+
+.footer-column h4{
+font-size:14px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.footer-column ul{
+list-style:none;
+padding:0;
+}
+
+.footer-column ul li{
+margin-bottom:5px;
+}
+
+.footer-column ul li a{
+color:#555;
+font-size:13px;
+text-decoration:none;
+}
+
+.footer-column ul li a:hover{
+color:black;
+}
+
+.social-icons i{
+margin-right:10px;
+font-size:18px;
+}
+
+</style>
+
+    </head>
+
+    <body>
+
+        <!-- HEADER -->
+
+        <header class="olx-header">
+
+            <div class="container-fluid bg-white shadow-sm p-2">
+
+                <div class="row align-items-center">
+
+                    <!-- Logo -->
+
+                    <div class="col-md-1">
+                        <a href="/">
+                            <img src="{% static 'images/olx-logo.png' %}"
+                                width="50">
+                        </a>
+                    </div>
+
+                    <!-- Location -->
+
+                    <div class="col-md-2">
+                        <div class="location-box">
+                            <i class="fa fa-map-marker"></i>
+                            North Paravur, Kerala
+                        </div>
+                    </div>
+
+                    <!-- Search -->
+
+                    <form action="/search/" method="GET" class="col-md-6">
+
+                        <div class="row">
+
+                            <div class="col-md-10">
+                                <input type="text"
+                                    class="form-control"
+                                    placeholder='Search "Cars"'
+                                    name="abc">
+                            </div>
+
+                            <div class="col-md-2">
+                                <button class="btn btn-primary w-100"
+                                    type="submit">
+                                    Search
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                    <!-- Right -->
+
+                    <div class="col-md-3 text-right">
+
+                        <span class="mr-3">Wishlist</span>
+
+                        {% if user.is_authenticated %}
+
+                        <span class="mr-3"><a href="/userprofile/">{{user}}</a></span>
+                        <img src="/media/{{user.profile.image}}" height="50px" width="50px" border-radius="20px" alt="">
+
+                        <span class="mr-3">
+                            <a href="/logout/">Logout</a>
+                        </span>
+
+                        <button class="btn btn-warning font-weight-bold">
+                            <a href="/addproduct/"
+                                style="color:black;text-decoration:none;">
+                                Add Products
+                            </a>
+                        </button>
+
+                        {% else %}
+
+                        <span class="mr-3">
+                            <a href="/login/">Login</a>
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <!-- Categories -->
+
+                <div class="row mt-2">
+
+                    <div class="col-md-12">
+
+                        <button class="btn btn-primary mr-2">
+                            ALL CATEGORIES
+                        </button>
+
+                        {% for i in cat %}
+
+                        <button class="btn btn-light mr-2 category-btn">
+                            <a href="/category/{{i.id}}">
+                                {{i.ad_Category}}
+                            </a>
+                        </button>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="container mt-4">
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <div class="footer-container">
+
+                <div class="footer-column">
+                    <h4>POPULAR LOCATIONS</h4>
+                    <ul>
+                        <li><a href="#">Kolkata</a></li>
+                        <li><a href="#">Mumbai</a></li>
+                        <li><a href="#">Chennai</a></li>
+                        <li><a href="#">Pune</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>TRENDING LOCATIONS</h4>
+                    <ul>
+                        <li><a href="#">Hyderabad</a></li>
+                        <li><a href="#">Chandigarh</a></li>
+                        <li><a href="#">Nashik</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>ABOUT US</h4>
+                    <ul>
+                        <li><a href="#">About OLX</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>FOLLOW US</h4>
+                    <div class="social-icons">
+                        <i class="fa fa-facebook"></i>
+                        <i class="fa fa-instagram"></i>
+                        <i class="fa fa-youtube"></i>
+                    </div>
+                </div>
+
+            </div>
+
+        </footer>
+
+        <!-- Bootstrap JS -->
+
+        <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"></script>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"></script>
+
+    </body>
+
+</html>

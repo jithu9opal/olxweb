@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if user.is_authenticated %}
+      add products
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token%}
+
+            {{fm}}
+            <input type="submit" >
+        </form>
+{% else%}
+        you are not authorized
+        
+{% endif %}
+{% endblock %}
